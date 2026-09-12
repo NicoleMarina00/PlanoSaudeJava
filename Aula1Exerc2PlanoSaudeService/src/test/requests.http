@@ -1,0 +1,95 @@
+@host = http://localhost:8080
+@base = {{host}}/api/planosaude
+
+### ---------- PACIENTE ----------
+
+### 1) Criar paciente
+POST {{base}}/paciente
+Content-Type: application/json
+
+{
+  "nome": "Joao da Silva",
+  "cpf": "12345678901",
+  "dataNascimento": "1990-05-15",
+  "telefone": "(11) 98888-1234",
+  "endereco": "Rua das Flores, 100 - Sao Paulo/SP",
+  "numeroCarteirinha": "PS-0001"
+}
+
+### 2) Criar segundo paciente
+POST {{base}}/paciente
+Content-Type: application/json
+
+{
+  "nome": "Maria Souza",
+  "cpf": "98765432100",
+  "dataNascimento": "1985-11-02",
+  "telefone": "(11) 97777-5555",
+  "endereco": "Av. Paulista, 1500 - Sao Paulo/SP",
+  "numeroCarteirinha": "PS-0002"
+}
+
+### 3) Obter todos os pacientes
+GET {{base}}/paciente
+
+### 4) Obter paciente por ID
+GET {{base}}/paciente/1
+
+### 5) Obter paciente por CPF
+GET {{base}}/paciente/cpf/12345678901
+
+### 6) Atualizar paciente
+PUT {{base}}/paciente/1
+Content-Type: application/json
+
+{
+  "nome": "Joao da Silva Junior",
+  "cpf": "12345678901",
+  "dataNascimento": "1990-05-15",
+  "telefone": "(11) 99999-0000",
+  "endereco": "Rua Nova, 200 - Sao Paulo/SP",
+  "numeroCarteirinha": "PS-0001"
+}
+
+### 7) Excluir paciente
+DELETE {{base}}/paciente/2
+
+### ---------- CONSULTA ----------
+
+### 8) Criar consulta
+POST {{base}}/consulta
+Content-Type: application/json
+
+{
+  "dataHora": "2025-06-10T14:30:00",
+  "status": "AGENDADA",
+  "observacoes": "Consulta de rotina - cardiologia",
+  "pacienteId": 1,
+  "medicoId": 1,
+  "clinicaId": 1
+}
+
+### 9) Obter todas as consultas
+GET {{base}}/consulta
+
+### 10) Obter consulta por ID
+GET {{base}}/consulta/1
+
+### 11) Listar consultas de um paciente
+GET {{base}}/consulta/paciente/1
+
+### 12) Atualizar consulta
+PUT {{base}}/consulta/1
+Content-Type: application/json
+
+{
+  "dataHora": "2025-06-11T10:00:00",
+  "status": "CONFIRMADA",
+  "observacoes": "Remarcada pelo paciente",
+  "pacienteId": 1,
+  "medicoId": 1,
+  "clinicaId": 1
+}
+
+### 13) Excluir consulta
+DELETE {{base}}/consulta/1
