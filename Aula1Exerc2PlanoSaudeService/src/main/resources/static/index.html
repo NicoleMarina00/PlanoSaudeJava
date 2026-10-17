@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Plano de Saúde</title>
+    <style>
+        * { box-sizing: border-box; font-family: "Segoe UI", Arial, sans-serif; }
+        body { margin: 0; background: #eef2f7; color: #1f2a44; }
+        #page-title { background: linear-gradient(135deg, #0d6efd, #0a58ca); color: #fff; padding: 18px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+        #page-title h1 { margin: 0 0 6px; font-size: 1.35rem; }
+        #page-title .aluno { font-size: 1.15rem; font-weight: 700; }
+        #page-title .ra { font-size: 1rem; opacity: .95; }
+        #page-nav { background: #0a58ca; padding: 8px 16px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+        #page-nav a { color: #fff; text-decoration: none; padding: 8px 14px; border-radius: 6px; font-size: .9rem; font-weight: 600; }
+        #page-nav a:hover { background: rgba(255,255,255,.2); }
+        main { max-width: 960px; margin: 20px auto; padding: 0 16px 40px; }
+        .page { display: none; background: #fff; padding: 22px 26px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+        .page h2 { margin-top: 0; color: #0d6efd; border-bottom: 2px solid #e3e9f2; padding-bottom: 8px; }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-bottom: 14px; }
+        .form-grid label { display: flex; flex-direction: column; font-size: .9rem; font-weight: 600; color: #455070; }
+        .form-grid input, .form-grid select { padding: 6px 8px; border: 1px solid #c4cdd9; border-radius: 6px; font-size: .95rem; margin-top: 4px; }
+        .btn { border: none; padding: 10px 18px; border-radius: 6px; font-size: .95rem; font-weight: 600; cursor: pointer; margin-right: 6px; }
+        .btn-primario { background: #0d6efd; color: #fff; }
+        .btn-sucesso { background: #198754; color: #fff; }
+        .btn-sec { background: #6c757d; color: #fff; }
+        .saida { margin-top: 14px; padding: 12px; background: #f7f9fc; border-left: 4px solid #0d6efd; border-radius: 6px; font-size: .9rem; white-space: pre-wrap; word-break: break-word; }
+        #page-footer { text-align: center; padding: 16px; font-size: .85rem; color: #6c757d; background: #dde5f0; }
+    </style>
+</head>
+<body>
+
+<header id="page-title">
+    <h1> Sistema Plano de Saúde</h1>
+    <div class="aluno">Aluno: Nicole Marina Pifer Campari</div>
+    <div class="ra">RA: 12530056</div>
+</header>
+
+<nav id="page-nav">
+    <a href="javascript:void(0)" onclick="showPage('page_alocacao')"> Alocar Classes</a>
+    <a href="javascript:void(0)" onclick="showPage('page_paciente')"> Paciente</a>
+    <a href="javascript:void(0)" onclick="showPage('page_consulta')"> Consulta</a>
+    <a href="javascript:void(0)" onclick="showPage('page_paciente_listar')"> Lista Paciente</a>
+    <a href="javascript:void(0)" onclick="showPage('page_consulta_listar')"> Lista Consulta</a>
+</nav>
+
+<main>
+
+    <div id="page_alocacao" class="page">
+        <h2>Alocação automática das classes (new)</h2>
+        <p>Cria instâncias de <strong>todas as classes</strong> com <code>new</code>:</p>
+        <button class="btn btn-primario" onclick="alocarTodasAsClasses()"> Alocar todas as classes</button>
+        <button class="btn btn-sec" onclick="mostrarJSON()">Ver JSON </button>
+        <div id="saida_alocacao" class="saida"></div>
+    </div>
+
+    <!-- ============ PACIENTE: FORM  ============ -->
+    <div id="page_paciente" class="page">
+        <h2 id="titulo_paciente">Cadastrar Paciente</h2>
+        <div class="form-grid">
+            <label>ID (só para Alterar):
+                <input type="number" id="pac_id" placeholder="vazio = incluir">
+            </label>
+            <label>Nome:            <input type="text" id="pac_nome" value="Joao da Silva"></label>
+            <label>CPF:             <input type="text" id="pac_cpf" value="12345678901"></label>
+            <label>Data Nascimento: <input type="date" id="pac_data" value="1990-05-15"></label>
+            <label>Telefone:        <input type="text" id="pac_telefone" value="(11) 98888-1234"></label>
+            <label>Endereço:        <input type="text" id="pac_endereco" value="Rua das Flores, 100"></label>
+            <label>Nº Carteirinha:  <input type="text" id="pac_carteirinha" value="PS-0001"></label>
+        </div>
+        <button class="btn btn-sucesso" onclick="salvarPaciente()"> Salvar</button>
+        <button class="btn btn-primario" onclick="alterarPaciente()"> Alterar</button>
+        <button class="btn btn-sec" onclick="limparFormPaciente()"> Limpar</button>
+        <div id="saida_paciente" class="saida"></div>
+    </div>
+
+    <!-- ============ CONSULTA: FORM  ============ -->
+    <div id="page_consulta" class="page">
+        <h2 id="titulo_consulta">Cadastrar Consulta</h2>
+        <div class="form-grid">
+            <label>ID (só para Alterar):
+                <input type="number" id="con_id" placeholder="vazio = incluir">
+            </label>
+            <label>Data/Hora:     <input type="datetime-local" id="con_data" value="2025-06-10T14:30"></label>
+            <label>Status:
+                <select id="con_status">
+                    <option>AGENDADA</option><option>CONFIRMADA</option>
+                    <option>CANCELADA</option><option>REALIZADA</option>
+                </select>
+            </label>
+            <label>Observações:   <input type="text" id="con_obs" value="Consulta de rotina"></label>
+            <label>Paciente (ID): <input type="number" id="con_pacienteId" value="1"></label>
+            <label>Médico (ID):   <input type="number" id="con_medicoId" value="1"></label>
+            <label>Clínica (ID):  <input type="number" id="con_clinicaId" value="1"></label>
+        </div>
+        <button class="btn btn-sucesso" onclick="salvarConsulta()"> Salvar </button>
+        <button class="btn btn-primario" onclick="alterarConsulta()"> Alterar </button>
+        <button class="btn btn-sec" onclick="limparFormConsulta()"> Limpar</button>
+        <div id="saida_consulta" class="saida"></div>
+    </div>
+
+    <!-- ============ LISTAR PACIENTES ============ -->
+    <div id="page_paciente_listar" class="page">
+        <h2>Listar Pacientes</h2>
+        <button class="btn btn-primario" onclick="listarPacientes()"> Recarregar</button>
+        <div id="tabela_pacientes" class="saida"></div>
+    </div>
+
+    <!-- ============ LISTAR CONSULTAS ============ -->
+    <div id="page_consulta_listar" class="page">
+        <h2>Listar Consultas</h2>
+        <button class="btn btn-primario" onclick="listarConsultas()"> Recarregar</button>
+        <div id="tabela_consultas" class="saida"></div>
+    </div>
+
+</main>
+
+<footer id="page-footer">
+    <strong>Nicole Marina Pifer Campari </strong>  RA: <strong> 12530056 </strong>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
